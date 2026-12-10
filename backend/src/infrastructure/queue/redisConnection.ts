@@ -1,5 +1,5 @@
 import type { ConnectionOptions } from "bullmq";
-import { getRedisClient } from "../../config/redis.js";
+import { getBaseRedisOptions, getRedisClient } from "../../config/redis.js";
 
 export interface RedisHealthStatus {
   status: "up" | "down";
@@ -13,11 +13,7 @@ export interface RedisHealthStatus {
  */
 export function getBullMQRedisConnection(): ConnectionOptions {
   return {
-    host: process.env.REDIS_HOST || "127.0.0.1",
-    port: Number(process.env.REDIS_PORT || 6379),
-    username: process.env.REDIS_USERNAME || undefined,
-    password: process.env.REDIS_PASSWORD || undefined,
-    db: Number(process.env.REDIS_DB || 0),
+    ...getBaseRedisOptions(),
     maxRetriesPerRequest: null,
     enableReadyCheck: false,
     retryStrategy: (times: number) => Math.min(times * 500, 5000),
