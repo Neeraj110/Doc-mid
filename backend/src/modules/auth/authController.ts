@@ -16,20 +16,23 @@ import { loginSchema, registerSchema } from "./authValidation.js";
 const REFRESH_COOKIE_NAME = "refreshToken";
 const REFRESH_COOKIE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
-function getRefreshCookieOptions(): CookieOptions {
-  const isProd = process.env.NODE_ENV === "production";
-  return {
-    httpOnly: true,
-    secure: isProd,
-    sameSite: isProd ? "strict" : "lax",
-    path: "/api/v1/auth",
-    maxAge: REFRESH_COOKIE_MAX_AGE_MS,
-  };
-}
-
 function getPrimaryClientOrigin(): string {
   const raw = process.env.CLIENT_URL || "http://localhost:3000";
   return raw.split(",")[0]?.trim() || "http://localhost:3000";
+}
+
+function getRefreshCookieOptions(): CookieOptions {
+  const isCrossSiteHttps =
+    process.env.NODE_ENV === "production" ||
+    getPrimaryClientOrigin().startsWith("https://");
+  return {
+    httpOnly: true,
+    secure: isCrossSiteHttps,
+    // Cross-origin frontend (Vercel) -> backend (Render) requires SameSite=None over HTTPS.
+    sameSite: isCrossSiteHttps ? "none" : "lax",
+    path: "/api/v1/auth",
+    maxAge: REFRESH_COOKIE_MAX_AGE_MS,
+  };
 }
 
 /**

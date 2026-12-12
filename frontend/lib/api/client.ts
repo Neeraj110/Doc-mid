@@ -30,8 +30,14 @@ export class ApiClientError extends Error {
   }
 }
 
+const USE_SAME_ORIGIN_AUTH_PROXY =
+  process.env.NEXT_PUBLIC_USE_AUTH_PROXY === "true";
+
 export function getApiUrl(path: string): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;
+  if (USE_SAME_ORIGIN_AUTH_PROXY && normalized.startsWith("/auth")) {
+    return `/api/v1${normalized}`;
+  }
   return `${API_BASE_URL}${normalized}`;
 }
 
