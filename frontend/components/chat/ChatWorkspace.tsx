@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { useShell } from "@/components/shell/ShellContext";
 import { SidebarExpandButton } from "@/components/shell/SidebarToggle";
+import { CollapsedThemeToggle, ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { toast } from "@/components/ui/toast";
@@ -227,22 +228,26 @@ export function ChatWorkspace({ chatId }: { chatId?: string }) {
             </p>
           </div>
 
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label="New chat"
-            onClick={handleMobileNewChat}
-            className="size-11 shrink-0 rounded-[10px]"
-          >
-            <Plus className="size-5" strokeWidth={1.8} aria-hidden="true" />
-          </Button>
+          <div className="flex shrink-0 items-center gap-1">
+            <ThemeToggle />
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label="New chat"
+              onClick={handleMobileNewChat}
+              className="size-11 shrink-0 rounded-[10px]"
+            >
+              <Plus className="size-5" strokeWidth={1.8} aria-hidden="true" />
+            </Button>
+          </div>
         </header>
 
         {/* Desktop / tablet header (>= 768px) */}
         <header className="hidden shrink-0 items-center justify-between gap-4 border-b border-[var(--border)] bg-[var(--surface)] px-8 py-4 md:flex">
           <div className="flex min-w-0 items-center gap-3">
             <SidebarExpandButton />
+            <CollapsedThemeToggle />
             <div className="min-w-0">
               <h1 className="truncate font-heading text-[20px] font-semibold text-[var(--ink)]">
                 {activeChat?.title || "New chat"}

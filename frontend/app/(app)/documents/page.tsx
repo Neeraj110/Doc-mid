@@ -8,6 +8,7 @@ import { ProcessingPanel } from "@/components/documents/ProcessingPanel";
 import { UploadDropzone } from "@/components/documents/UploadDropzone";
 import { useShell } from "@/components/shell/ShellContext";
 import { SidebarExpandButton } from "@/components/shell/SidebarToggle";
+import { CollapsedThemeToggle, ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import type { DocStatus, DocType } from "@/lib/api/types";
@@ -142,14 +143,17 @@ export default function DocumentsPage() {
             </span>
           </div>
 
-          <Button
-            type="button"
-            onClick={() => headerUploadRef.current?.click()}
-            className="h-[44px] gap-2 rounded-[10px] bg-[var(--accent)] px-3.5 text-[13px] font-semibold text-white hover:bg-[var(--accent-ink)]"
-          >
-            <Upload className="size-4" strokeWidth={1.8} aria-hidden="true" />
-            Upload
-          </Button>
+          <div className="flex items-center gap-1.5">
+            <ThemeToggle />
+            <Button
+              type="button"
+              onClick={() => headerUploadRef.current?.click()}
+              className="h-[44px] gap-2 rounded-[10px] bg-[var(--accent)] px-3.5 text-[13px] font-semibold text-white hover:bg-[var(--accent-hover)]"
+            >
+              <Upload className="size-4" strokeWidth={1.8} aria-hidden="true" />
+              Upload
+            </Button>
+          </div>
         </header>
 
         <input
@@ -169,6 +173,7 @@ export default function DocumentsPage() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <SidebarExpandButton />
+              <CollapsedThemeToggle />
               <div>
                 <h1 className="font-heading text-[28px] leading-tight font-semibold text-[var(--ink)]">
                   Documents
@@ -184,7 +189,7 @@ export default function DocumentsPage() {
               type="button"
               onClick={() => headerUploadRef.current?.click()}
               disabled={uploadMutation.isPending}
-              className="hidden h-[44px] gap-2 rounded-full bg-[var(--accent)] px-5 text-[14px] font-semibold text-white hover:bg-[var(--accent-ink)] md:inline-flex"
+              className="hidden h-[44px] gap-2 rounded-full bg-[var(--accent)] px-5 text-[14px] font-semibold text-white hover:bg-[var(--accent-hover)] md:inline-flex"
             >
               <Upload className="size-4" strokeWidth={1.8} aria-hidden="true" />
               Upload files

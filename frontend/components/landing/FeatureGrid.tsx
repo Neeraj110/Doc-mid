@@ -62,7 +62,7 @@ export function FeatureGrid() {
           return (
             <Reveal key={feature.title}>
               <article className="h-full rounded-[24px] border border-[var(--border)] bg-[var(--surface)] p-7 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-md">
-                <div className="mb-5 inline-flex size-11 items-center justify-center rounded-[14px] bg-[var(--accent-tint)] text-[var(--accent)]">
+                <div className="mb-5 inline-flex size-11 items-center justify-center rounded-[14px] bg-[var(--accent-tint)] text-[var(--accent-ink)]">
                   <Icon className="size-5" strokeWidth={1.8} aria-hidden="true" />
                 </div>
                 <h3 className="mb-2 font-heading text-[19px] font-bold text-[var(--ink)]">

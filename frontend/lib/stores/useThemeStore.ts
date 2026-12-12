@@ -34,7 +34,7 @@ function applySchemeToDocument(pref: ColorSchemePreference): void {
   if (meta) {
     meta.setAttribute("content", metaValue);
   }
-  document.documentElement.style.colorScheme = metaValue;
+  document.documentElement.style.removeProperty("color-scheme");
 }
 
 interface ThemeStoreState {
@@ -81,7 +81,7 @@ export const useThemeStore = create<ThemeStoreState>((set, get) => ({
     };
 
     const handleStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY) {
+      if (e.key === STORAGE_KEY || e.key === null) {
         syncFromEnvironment();
       }
     };

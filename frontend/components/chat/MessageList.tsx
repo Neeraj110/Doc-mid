@@ -65,7 +65,7 @@ export function MessageList({
             <div className="mt-6">
               <Link
                 href="/documents"
-                className="inline-flex h-[44px] items-center gap-2 rounded-[10px] bg-[var(--accent)] px-5 text-[14px] font-semibold text-white hover:bg-[var(--accent-ink)]"
+                className="inline-flex h-[44px] items-center gap-2 rounded-[10px] bg-[var(--accent)] px-5 text-[14px] font-semibold text-white hover:bg-[var(--accent-hover)]"
               >
                 <FileUp className="size-4" strokeWidth={1.8} aria-hidden="true" />
                 Upload documents

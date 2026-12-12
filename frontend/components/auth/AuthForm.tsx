@@ -336,7 +336,7 @@ export function AuthForm() {
           <Button
             type="submit"
             disabled={isPending}
-            className="h-12 w-full rounded-full bg-[var(--accent)] text-[15px] font-semibold text-white hover:bg-[var(--accent-ink)]"
+            className="h-12 w-full rounded-full bg-[var(--accent)] text-[15px] font-semibold text-white hover:bg-[var(--accent-hover)]"
           >
             {isPending && (
               <Loader2 className="mr-2 size-4 animate-spin" aria-hidden="true" />
@@ -470,7 +470,7 @@ export function AuthForm() {
           <Button
             type="submit"
             disabled={isPending}
-            className="h-12 w-full rounded-full bg-[var(--accent)] text-[15px] font-semibold text-white hover:bg-[var(--accent-ink)]"
+            className="h-12 w-full rounded-full bg-[var(--accent)] text-[15px] font-semibold text-white hover:bg-[var(--accent-hover)]"
           >
             {isPending && (
               <Loader2 className="mr-2 size-4 animate-spin" aria-hidden="true" />

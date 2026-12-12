@@ -288,7 +288,7 @@ export function DocumentTable({
               type="button"
               disabled={busyId === confirmDoc?.id}
               onClick={handleConfirmDelete}
-              className="h-11 rounded-[10px] bg-[var(--err-fg)] text-white hover:opacity-90"
+              className="h-11 rounded-[10px] bg-[var(--err-solid)] text-white hover:opacity-90"
             >
               Delete document
             </Button>

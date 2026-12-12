@@ -3,6 +3,7 @@
 import { Monitor, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { useShellStore } from "@/lib/stores/useShellStore";
 import {
   useThemeStore,
   type ColorSchemePreference,
@@ -32,6 +33,14 @@ export function ThemeToggle({ className }: { className?: string }) {
       </span>
     </Button>
   );
+}
+
+export function CollapsedThemeToggle({ className }: { className?: string }) {
+  const sidebarCollapsed = useShellStore((state) => state.sidebarCollapsed);
+
+  if (!sidebarCollapsed) return null;
+
+  return <ThemeToggle className={cn("hidden md:inline-flex", className)} />;
 }
 
 export function ThemePreferenceSelector() {

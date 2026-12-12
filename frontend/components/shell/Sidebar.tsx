@@ -188,7 +188,7 @@ export function Sidebar({
           type="button"
           onClick={handleNewChat}
           disabled={createChatMutation.isPending}
-          className="h-[44px] w-full justify-center gap-2 rounded-full bg-[var(--accent)] text-[14px] font-semibold text-white hover:bg-[var(--accent-ink)]"
+          className="h-[44px] w-full justify-center gap-2 rounded-full bg-[var(--accent)] text-[14px] font-semibold text-white hover:bg-[var(--accent-hover)]"
         >
           <Plus className="size-4" strokeWidth={1.8} aria-hidden="true" />
           New chat

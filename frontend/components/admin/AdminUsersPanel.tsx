@@ -431,7 +431,7 @@ export function AdminUsersPanel({
               type="button"
               disabled={busyUserId === blockTarget?._id}
               onClick={handleConfirmBlock}
-              className="h-11 rounded-[10px] bg-[var(--err-fg)] text-white hover:opacity-90"
+              className="h-11 rounded-[10px] bg-[var(--err-solid)] text-white hover:opacity-90"
             >
               Block user
             </Button>

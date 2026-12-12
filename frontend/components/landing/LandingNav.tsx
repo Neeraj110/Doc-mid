@@ -46,7 +46,7 @@ export function LandingNav() {
         </Link>
         <Link
           href="/login"
-          className="inline-flex h-[44px] items-center rounded-full bg-[var(--accent)] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[var(--accent-ink)]"
+          className="inline-flex h-[44px] items-center rounded-full bg-[var(--accent)] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
         >
           Get started
         </Link>

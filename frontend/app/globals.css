@@ -2,6 +2,17 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+@custom-variant dark {
+  &:where(:root:has(> head > meta[name="color-scheme"][content="dark"]), :root:has(> head > meta[name="color-scheme"][content="dark"]) *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(:has(> head > meta[name="color-scheme"][content="light"])), :root:not(:has(> head > meta[name="color-scheme"][content="light"])) *) {
+      @slot;
+    }
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -19,7 +30,7 @@
   --color-muted-foreground: var(--muted);
   --color-accent: var(--accent-tint);
   --color-accent-foreground: var(--accent-ink);
-  --color-destructive: var(--err-fg);
+  --color-destructive: var(--err-solid);
   --color-border: var(--border);
   --color-input: var(--border-strong);
   --color-ring: var(--accent);
@@ -31,47 +42,106 @@
 
 :root {
   color-scheme: light dark;
+  --color-scheme: light;
 
-  /* DocMind Design Tokens (Light & Dark Charcoal Palette via light-dark()) */
-  --bg: light-dark(#f6f7fa, #0a0a0a);
-  --surface: light-dark(#ffffff, #19191a);
-  --ink: light-dark(#0b1220, #f4f4f5);
-  --ink-soft: light-dark(#131c31, #e4e4e7);
-  --ink-2: light-dark(#3a3f49, #b8b6b6);
-  --muted: light-dark(#5b606b, #969494);
-  --border: light-dark(#e2e5ec, #2a2a2a);
-  --border-strong: light-dark(#cdd2dd, #363636);
-  --border-input: light-dark(#aeb5c4, #605e5e);
+  /* Light defaults (also serves as fallback when light-dark() is unavailable) */
+  --bg: #f6f7fa;
+  --surface: #ffffff;
+  --ink: #0b1220;
+  --ink-soft: #131c31;
+  --ink-2: #3a3f49;
+  --muted: #5b606b;
+  --border: #e2e5ec;
+  --border-strong: #cdd2dd;
+  --border-input: #aeb5c4;
+  --border-dropzone: #b9c9c6;
   --line-dark: #363636;
   --brand-dark: #0a0a0a;
   --brand-dark-soft: #19191a;
-  --user-bubble-bg: light-dark(#0b1220, #2a2a2a);
-  --user-bubble-fg: light-dark(#ffffff, #f4f4f5);
-  --track: light-dark(#e9ecf2, #2a2a2a);
-  --track-tabs: light-dark(#edeff4, #2a2a2a);
-  --accent: light-dark(#2557e6, #2563eb);
-  --accent-ink: light-dark(#1b3fa8, #60a5fa);
-  --accent-tint: light-dark(#e8eefd, #2a2a2a);
+  --user-bubble-bg: #0b1220;
+  --user-bubble-fg: #ffffff;
+  --track: #e9ecf2;
+  --track-tabs: #edeff4;
+  --accent: #2557e6;
+  --accent-hover: #1b3fa8;
+  --accent-ink: #1b3fa8;
+  --accent-tint: #e8eefd;
   --accent-on-dark: #7fa0ff;
   --text-on-dark: #b8b6b6;
-  --mark: light-dark(#fff1b8, #363636);
+  --mark: #fff1b8;
 
-  --ok-bg: light-dark(#dff3e8, #142c20);
-  --ok-fg: light-dark(#0b5b34, #6ee7b7);
-  --warn-bg: light-dark(#fff1d6, #2e2411);
-  --warn-fg: light-dark(#7a4b00, #fcd34d);
-  --err-bg: light-dark(#fde4e1, #33191b);
-  --err-fg: light-dark(#a12218, #fca5a5);
+  --ok-bg: #dff3e8;
+  --ok-fg: #0b5b34;
+  --warn-bg: #fff1d6;
+  --warn-fg: #7a4b00;
+  --err-bg: #fde4e1;
+  --err-fg: #a12218;
+  --err-solid: #a12218;
 
-  --pdf-bg: light-dark(#fde4e1, #33191b);
-  --pdf-fg: light-dark(#a12218, #fca5a5);
-  --docx-bg: light-dark(#e1ecfb, #1a283d);
-  --docx-fg: light-dark(#1d4f9c, #93c5fd);
-  --txt-bg: light-dark(#ecece8, #2a2a2a);
-  --txt-fg: light-dark(#3a3f49, #d4d4d8);
+  --pdf-bg: #fde4e1;
+  --pdf-fg: #a12218;
+  --docx-bg: #e1ecfb;
+  --docx-fg: #1d4f9c;
+  --txt-bg: #ecece8;
+  --txt-fg: #3a3f49;
 
-  --scrollbar-track: light-dark(#f1f3f8, #0a0a0a);
-  --scrollbar-thumb: light-dark(#757f94, #605e5e);
+  --scrollbar-track: #f1f3f8;
+  --scrollbar-thumb: #757f94;
+
+  @media (prefers-color-scheme: dark) {
+    --color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+    --color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+    --color-scheme: light;
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg: light-dark(#f6f7fa, #0a0a0a);
+    --surface: light-dark(#ffffff, #19191a);
+    --ink: light-dark(#0b1220, #f4f4f5);
+    --ink-soft: light-dark(#131c31, #e4e4e7);
+    --ink-2: light-dark(#3a3f49, #b8b6b6);
+    --muted: light-dark(#5b606b, #9c9a9a);
+    --border: light-dark(#e2e5ec, #2e2e32);
+    --border-strong: light-dark(#cdd2dd, #5c5c64);
+    --border-input: light-dark(#aeb5c4, #72727b);
+    --border-dropzone: light-dark(#b9c9c6, #525866);
+    --user-bubble-bg: light-dark(#0b1220, #2a2a2e);
+    --user-bubble-fg: light-dark(#ffffff, #f4f4f5);
+    --track: light-dark(#e9ecf2, #2a2a2e);
+    --track-tabs: light-dark(#edeff4, #262629);
+    --accent: light-dark(#2557e6, #2563eb);
+    --accent-hover: light-dark(#1b3fa8, #1d4ed8);
+    --accent-ink: light-dark(#1b3fa8, #60a5fa);
+    --accent-tint: light-dark(#e8eefd, #262a33);
+    --mark: light-dark(#fff1b8, #4d3b14);
+
+    --ok-bg: light-dark(#dff3e8, #142c20);
+    --ok-fg: light-dark(#0b5b34, #6ee7b7);
+    --warn-bg: light-dark(#fff1d6, #2e2411);
+    --warn-fg: light-dark(#7a4b00, #fcd34d);
+    --err-bg: light-dark(#fde4e1, #33191b);
+    --err-fg: light-dark(#a12218, #fca5a5);
+    --err-solid: light-dark(#a12218, #dc2626);
+
+    --pdf-bg: light-dark(#fde4e1, #33191b);
+    --pdf-fg: light-dark(#a12218, #fca5a5);
+    --docx-bg: light-dark(#e1ecfb, #1a283d);
+    --docx-fg: light-dark(#1d4f9c, #93c5fd);
+    --txt-bg: light-dark(#ecece8, #2a2a2e);
+    --txt-fg: light-dark(#3a3f49, #d4d4d8);
+
+    --scrollbar-track: light-dark(#f1f3f8, #0a0a0a);
+    --scrollbar-thumb: light-dark(#757f94, #6b6b73);
+  }
+
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   scrollbar-width: thin;
   accent-color: var(--accent);
@@ -91,15 +161,85 @@
   --radius: 14px;
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) {
-  color-scheme: dark;
+@supports not (color: light-dark(white, black)) {
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+      --bg: #0a0a0a;
+      --surface: #19191a;
+      --ink: #f4f4f5;
+      --ink-soft: #e4e4e7;
+      --ink-2: #b8b6b6;
+      --muted: #9c9a9a;
+      --border: #2e2e32;
+      --border-strong: #5c5c64;
+      --border-input: #72727b;
+      --border-dropzone: #525866;
+      --user-bubble-bg: #2a2a2e;
+      --user-bubble-fg: #f4f4f5;
+      --track: #2a2a2e;
+      --track-tabs: #262629;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-ink: #60a5fa;
+      --accent-tint: #262a33;
+      --mark: #4d3b14;
+      --ok-bg: #142c20;
+      --ok-fg: #6ee7b7;
+      --warn-bg: #2e2411;
+      --warn-fg: #fcd34d;
+      --err-bg: #33191b;
+      --err-fg: #fca5a5;
+      --err-solid: #dc2626;
+      --pdf-bg: #33191b;
+      --pdf-fg: #fca5a5;
+      --docx-bg: #1a283d;
+      --docx-fg: #93c5fd;
+      --txt-bg: #2a2a2e;
+      --txt-fg: #d4d4d8;
+      --scrollbar-track: #0a0a0a;
+      --scrollbar-thumb: #6b6b73;
+    }
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    --bg: #0a0a0a;
+    --surface: #19191a;
+    --ink: #f4f4f5;
+    --ink-soft: #e4e4e7;
+    --ink-2: #b8b6b6;
+    --muted: #9c9a9a;
+    --border: #2e2e32;
+    --border-strong: #5c5c64;
+    --border-input: #72727b;
+    --border-dropzone: #525866;
+    --user-bubble-bg: #2a2a2e;
+    --user-bubble-fg: #f4f4f5;
+    --track: #2a2a2e;
+    --track-tabs: #262629;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-ink: #60a5fa;
+    --accent-tint: #262a33;
+    --mark: #4d3b14;
+    --ok-bg: #142c20;
+    --ok-fg: #6ee7b7;
+    --warn-bg: #2e2411;
+    --warn-fg: #fcd34d;
+    --err-bg: #33191b;
+    --err-fg: #fca5a5;
+    --err-solid: #dc2626;
+    --pdf-bg: #33191b;
+    --pdf-fg: #fca5a5;
+    --docx-bg: #1a283d;
+    --docx-fg: #93c5fd;
+    --txt-bg: #2a2a2e;
+    --txt-fg: #d4d4d8;
+    --scrollbar-track: #0a0a0a;
+    --scrollbar-thumb: #6b6b73;
+  }
 }
 
-:root:has(> head > meta[name="color-scheme"][content="light"]) {
-  color-scheme: light;
-}
-
-/* Theme toggle icon/label visibility tied to CSS color-scheme without hydration mismatch */
+/* Theme toggle icon/label visibility driven by --color-scheme without hydration mismatch */
 .theme-show-when-dark {
   display: none;
 }
@@ -108,19 +248,56 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])):not([style*="color-scheme: light"]) .theme-show-when-dark {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-show-when-dark {
     display: inline-flex;
   }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])):not([style*="color-scheme: light"]) .theme-show-when-light {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-show-when-light {
     display: none;
   }
 }
 
-:root:is(:has(> head > meta[name="color-scheme"][content="dark"]), [style*="color-scheme: dark"]) .theme-show-when-dark {
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-show-when-dark {
   display: inline-flex;
 }
-:root:is(:has(> head > meta[name="color-scheme"][content="dark"]), [style*="color-scheme: dark"]) .theme-show-when-light {
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-show-when-light {
   display: none;
+}
+
+@container style(--color-scheme: dark) {
+  .theme-show-when-dark {
+    display: inline-flex;
+  }
+  .theme-show-when-light {
+    display: none;
+  }
+}
+
+@container style(--color-scheme: light) {
+  .theme-show-when-dark {
+    display: none;
+  }
+  .theme-show-when-light {
+    display: inline-flex;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --bg: Canvas;
+    --surface: Canvas;
+    --ink: CanvasText;
+    --ink-soft: CanvasText;
+    --ink-2: CanvasText;
+    --muted: GrayText;
+    --border: ButtonBorder;
+    --border-strong: ButtonBorder;
+    --border-input: ButtonBorder;
+    --border-dropzone: ButtonBorder;
+    --accent: Highlight;
+    --accent-hover: Highlight;
+    --accent-ink: Highlight;
+    --accent-tint: Canvas;
+  }
 }
 
 @layer base {

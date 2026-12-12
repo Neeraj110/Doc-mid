@@ -156,7 +156,7 @@ export function Composer({
                 type="button"
                 aria-label="Stop generating"
                 onClick={onStop}
-                className="size-11 rounded-full bg-[var(--ink)] text-white hover:opacity-90"
+                className="size-11 rounded-full bg-[var(--user-bubble-bg)] text-[var(--user-bubble-fg)] hover:opacity-90"
               >
                 <Square className="size-4" strokeWidth={1.8} aria-hidden="true" />
               </Button>
@@ -166,7 +166,7 @@ export function Composer({
                 aria-label="Send question"
                 disabled={disabled || !question.trim()}
                 onClick={submitCurrent}
-                className="size-11 rounded-full bg-[var(--accent)] text-white hover:bg-[var(--accent-ink)] disabled:opacity-40"
+                className="size-11 rounded-full bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] disabled:opacity-40"
               >
                 <SendHorizontal
                   className="size-4"

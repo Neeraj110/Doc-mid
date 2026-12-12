@@ -85,7 +85,7 @@ export function AssistantMessage({
     <div className="flex items-start gap-3.5">
       <span
         aria-hidden="true"
-        className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent-tint)] text-[var(--accent)]"
+        className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent-tint)] text-[var(--accent-ink)]"
       >
         <Layers className="size-4" strokeWidth={1.8} />
       </span>

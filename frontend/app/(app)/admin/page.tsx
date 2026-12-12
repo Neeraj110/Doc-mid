@@ -9,6 +9,7 @@ import { AdminOverviewPanel } from "@/components/admin/AdminOverviewPanel";
 import { AdminUsersPanel } from "@/components/admin/AdminUsersPanel";
 import { useShell } from "@/components/shell/ShellContext";
 import { SidebarExpandButton } from "@/components/shell/SidebarToggle";
+import { CollapsedThemeToggle, ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import type { BullMQJobState } from "@/lib/api/admin";
@@ -146,21 +147,25 @@ export default function AdminPage() {
           <span className="font-heading text-[16px] font-semibold">Admin</span>
         </div>
 
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => void overview.refetchAll()}
-          className="h-[44px] gap-2 rounded-full border-[var(--border-strong)] px-3.5 text-[13px] font-semibold"
-        >
-          <RefreshCw className="size-4" aria-hidden="true" />
-          Refresh
-        </Button>
+        <div className="flex items-center gap-1.5">
+          <ThemeToggle />
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => void overview.refetchAll()}
+            className="h-[44px] gap-2 rounded-full border-[var(--border-strong)] px-3.5 text-[13px] font-semibold"
+          >
+            <RefreshCw className="size-4" aria-hidden="true" />
+            Refresh
+          </Button>
+        </div>
       </header>
 
       <div className="space-y-6 p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <SidebarExpandButton className="mt-0.5" />
+            <CollapsedThemeToggle className="mt-0.5" />
             <div>
               <div className="flex items-center gap-2.5">
                 <span className="inline-flex size-8 items-center justify-center rounded-[10px] bg-[var(--accent-tint)] text-[var(--accent-ink)]">

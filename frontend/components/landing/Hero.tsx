@@ -32,7 +32,7 @@ export function Hero() {
           <div className="hero-stagger hero-stagger-4 flex flex-wrap items-center gap-3 pt-1">
             <Link
               href="/login"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-[var(--accent)] px-7 text-[15px] font-semibold text-white transition-colors hover:bg-[var(--accent-ink)]"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-[var(--accent)] px-7 text-[15px] font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
             >
               Get started
             </Link>

@@ -111,7 +111,7 @@ export function UploadDropzone({
       >
         <span
           aria-hidden="true"
-          className="mb-3 inline-flex size-11 items-center justify-center rounded-full bg-[var(--accent-tint)] text-[var(--accent)]"
+          className="mb-3 inline-flex size-11 items-center justify-center rounded-full bg-[var(--accent-tint)] text-[var(--accent-ink)]"
         >
           <UploadCloud className="size-5" strokeWidth={1.8} />
         </span>

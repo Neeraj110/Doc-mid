@@ -1,7 +1,11 @@
 "use client";
 
 import { Menu } from "lucide-react";
-import { ThemePreferenceSelector } from "@/components/ThemeToggle";
+import {
+  CollapsedThemeToggle,
+  ThemePreferenceSelector,
+  ThemeToggle,
+} from "@/components/ThemeToggle";
 import { useShell } from "@/components/shell/ShellContext";
 import { SidebarExpandButton } from "@/components/shell/SidebarToggle";
 import { Button } from "@/components/ui/button";
@@ -13,23 +17,27 @@ export default function SettingsPage() {
 
   return (
     <main className="flex-1">
-      <header className="flex items-center gap-3 border-b border-[var(--border)] bg-[var(--surface)] px-4 py-3 md:hidden">
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          aria-label="Open navigation menu"
-          onClick={openMobileNav}
-          className="size-11 rounded-[10px]"
-        >
-          <Menu className="size-5" strokeWidth={1.8} aria-hidden="true" />
-        </Button>
-        <h1 className="font-heading text-[18px] font-semibold">Settings</h1>
+      <header className="flex items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface)] px-4 py-3 md:hidden">
+        <div className="flex items-center gap-3">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Open navigation menu"
+            onClick={openMobileNav}
+            className="size-11 rounded-[10px]"
+          >
+            <Menu className="size-5" strokeWidth={1.8} aria-hidden="true" />
+          </Button>
+          <h1 className="font-heading text-[18px] font-semibold">Settings</h1>
+        </div>
+        <ThemeToggle />
       </header>
 
       <div className="mx-auto max-w-3xl space-y-6 p-6 sm:p-8">
         <div className="flex items-start gap-3">
           <SidebarExpandButton className="mt-0.5" />
+          <CollapsedThemeToggle className="mt-0.5" />
           <div>
             <h1 className="font-heading text-[28px] font-semibold text-[var(--ink)]">
               Settings

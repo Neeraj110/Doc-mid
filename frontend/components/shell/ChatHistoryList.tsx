@@ -250,7 +250,7 @@ export function ChatHistoryList({
               <Button
                 type="submit"
                 disabled={renameChatMutation.isPending}
-                className="h-11 rounded-[10px] bg-[var(--accent)] text-white hover:bg-[var(--accent-ink)]"
+                className="h-11 rounded-[10px] bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]"
               >
                 Save title
               </Button>
@@ -289,7 +289,7 @@ export function ChatHistoryList({
               type="button"
               disabled={deleteChatMutation.isPending}
               onClick={handleConfirmDelete}
-              className="h-11 rounded-[10px] bg-[var(--err-fg)] text-white hover:opacity-90"
+              className="h-11 rounded-[10px] bg-[var(--err-solid)] text-white hover:opacity-90"
             >
               Delete chat
             </Button>
